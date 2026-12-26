@@ -1,0 +1,44 @@
+{
+  "dataset_note": "Synthetic benchmark datasets (seed=42) demonstrating librosa bioacoustics and OpenCV morphology pipelines.",
+  "bioacoustics": {
+    "n_clips": 180,
+    "sample_rate_hz": 16000,
+    "duration_s": 1.5,
+    "n_features": 36,
+    "classes": [
+      "Calm Baseline",
+      "Respiratory Cough",
+      "Distress Call"
+    ],
+    "models_5fold_cv": {
+      "RBF SVM": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "Random Forest": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    }
+  },
+  "morphology_cv": {
+    "n_images": 240,
+    "image_size": "96x96",
+    "n_features": 16,
+    "classes": [
+      "Unicellular Spherical",
+      "Filamentous Chain",
+      "Colonial Cluster"
+    ],
+    "models_5fold_cv": {
+      "Random Forest": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "MLP Neural Net": {
+        "accuracy": 0.9917,
+        "macro_f1": 0.9917
+      }
+    }
+  }
+}
