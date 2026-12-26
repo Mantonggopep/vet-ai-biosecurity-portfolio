@@ -1,0 +1,85 @@
+{
+  "dataset_note": "Synthetic benchmark data (seed=42); zero confidential agency records used.",
+  "n_samples": 1500,
+  "positive_rate_pct": 33.9,
+  "seir_scenarios": {
+    "No Intervention": {
+      "peak_infectious": 1898.5,
+      "peak_day": 53,
+      "cumulative_infected": 9240.2,
+      "peak_reduction_pct": 0.0
+    },
+    "Border Quarantine (35% \u2193 \u03b2)": {
+      "peak_infectious": 850.4,
+      "peak_day": 89,
+      "cumulative_infected": 6412.2,
+      "peak_reduction_pct": 55.2
+    },
+    "Herd Vaccination (50% immune)": {
+      "peak_infectious": 163.3,
+      "peak_day": 120,
+      "cumulative_infected": 1185.0,
+      "peak_reduction_pct": 91.4
+    },
+    "Combined (Quarantine + Vacc.)": {
+      "peak_infectious": 10.0,
+      "peak_day": 0,
+      "cumulative_infected": 72.1,
+      "peak_reduction_pct": 99.5
+    }
+  },
+  "classifiers_5fold_cv": {
+    "Logistic Regression": {
+      "roc_auc_mean": 0.7794,
+      "roc_auc_sd": 0.0255,
+      "pr_auc_mean": 0.6609,
+      "f1_mean": 0.5555
+    },
+    "Random Forest": {
+      "roc_auc_mean": 0.7661,
+      "roc_auc_sd": 0.0172,
+      "pr_auc_mean": 0.651,
+      "f1_mean": 0.5151
+    },
+    "Gradient Boosting": {
+      "roc_auc_mean": 0.7481,
+      "roc_auc_sd": 0.024,
+      "pr_auc_mean": 0.6317,
+      "f1_mean": 0.5279
+    }
+  },
+  "top_features": [
+    {
+      "feature": "Vaccination Cert. Valid",
+      "delta_auc": 0.0889
+    },
+    {
+      "feature": "Origin Disease Risk Index",
+      "delta_auc": 0.0686
+    },
+    {
+      "feature": "Clinical Screening Score",
+      "delta_auc": 0.0363
+    },
+    {
+      "feature": "Consignment Herd Size",
+      "delta_auc": 0.0182
+    },
+    {
+      "feature": "Transport Duration (hrs)",
+      "delta_auc": 0.0177
+    },
+    {
+      "feature": "Seasonal Rainfall Anomaly",
+      "delta_auc": 0.0067
+    },
+    {
+      "feature": "Prior Compliance Score",
+      "delta_auc": 0.0061
+    },
+    {
+      "feature": "Species Group",
+      "delta_auc": 0.0029
+    }
+  ]
+}
